@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1-insert-categories" author="admin">
+        <insert tableName="category">
+            <column name="id" value="1"/> <column name="name" value="Landmark"/> <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category">
+            <column name="id" value="2"/> <column name="name" value="Park"/> <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category">
+            <column name="id" value="3"/> <column name="name" value="Food Centre"/> <column name="is_active" valueBoolean="true"/>
+        </insert>
+        <insert tableName="category">
+            <column name="id" value="4"/> <column name="name" value="Museum"/> <column name="is_active" valueBoolean="true"/>
+        </insert>
+    </changeSet>
+
+    <changeSet id="2-insert-keywords" author="admin">
+        <insert tableName="keyword"><column name="id" value="101"/><column name="name" value="architecture"/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="keyword"><column name="id" value="102"/><column name="name" value="nature"/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="keyword"><column name="id" value="103"/><column name="name" value="gardens"/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="keyword"><column name="id" value="104"/><column name="name" value="history"/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="keyword"><column name="id" value="105"/><column name="name" value="local food"/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="keyword"><column name="id" value="106"/><column name="name" value="hawker"/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="keyword"><column name="id" value="107"/><column name="name" value="iconic"/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="keyword"><column name="id" value="108"/><column name="name" value="scenic view"/><column name="is_active" valueBoolean="true"/></insert>
+    </changeSet>
+
+    <changeSet id="3-insert-locations-and-keywords" author="admin">
+        <insert tableName="location"><column name="id" value="1001"/><column name="name" value="Gardens by the Bay"/><column name="category_id" valueNumeric="2"/><column name="subtitles" value="Nature Park and Premier Horticultural Attraction"/><column name="catchline" value="A world of green wonders"/><column name="initial_description" value="Explore a surreal world of stunning horticulture and garden artistry. This is a must-see destination in Singapore."/><column name="full_description" value="The park consists of three waterfront gardens: Bay South Garden, Bay East Garden and Bay Central Garden. The largest is Bay South Garden, which showcases the best of tropical horticulture, including the iconic Supertree Grove."/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="location"><column name="id" value="1002"/><column name="name" value="Merlion Park"/><column name="category_id" valueNumeric="1"/><column name="subtitles" value="Home of the Mythical Mascot"/><column name="catchline" value="Snap a photo with an icon"/><column name="initial_description" value="The Merlion is a mythical creature with a lion's head and the body of a fish. It is a national personification of Singapore."/><column name="full_description" value="Located at One Fullerton, near the Central Business District, the park offers scenic views of the Marina Bay area."/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="location"><column name="id" value="1003"/><column name="name" value="Lau Pa Sat"/><column name="category_id" valueNumeric="3"/><column name="subtitles" value="Historic Hawker Centre"/><column name="catchline" value="A feast for the senses"/><column name="initial_description" value="Lau Pa Sat, also known as Telok Ayer Market, is a historic building located in Downtown Singapore. It offers a wide variety of local food."/><column name="full_description" value="Famous for its satay street at night, it combines amazing architecture with delicious hawker fare."/><column name="is_active" valueBoolean="true"/></insert>
+        <insert tableName="location"><column name="id" value="1004"/><column name="name" value="Singapore Botanic Gardens"/><column name="category_id" valueNumeric="2"/><column name="subtitles" value="UNESCO World Heritage Site"/><column name="catchline" value="A tropical paradise in the city"/><column name="initial_description" value="The Singapore Botanic Gardens is a 160-year-old tropical garden located at the fringe of Singapore's main shopping belt."/><column name="full_description" value="It is the only tropical garden to be honoured as a UNESCO World Heritage Site and features the National Orchid Garden."/><column name="is_active" valueBoolean="true"/></insert>
+
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1001"/><column name="keywords_id" valueNumeric="101"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1001"/><column name="keywords_id" valueNumeric="102"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1001"/><column name="keywords_id" valueNumeric="103"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1001"/><column name="keywords_id" valueNumeric="108"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1002"/><column name="keywords_id" valueNumeric="104"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1002"/><column name="keywords_id" valueNumeric="107"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1002"/><column name="keywords_id" valueNumeric="108"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1003"/><column name="keywords_id" valueNumeric="101"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1003"/><column name="keywords_id" valueNumeric="105"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1003"/><column name="keywords_id" valueNumeric="106"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1004"/><column name="keywords_id" valueNumeric="102"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1004"/><column name="keywords_id" valueNumeric="103"/></insert>
+        <insert tableName="location_keywords"><column name="location_entity_id" valueNumeric="1004"/><column name="keywords_id" valueNumeric="104"/></insert>
+    </changeSet>
+
+    <changeSet id="4-trigger-fts-update" author="admin">
+        <sql>
+            UPDATE location SET id = id;
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

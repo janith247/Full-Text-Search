@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="5-create-fts-function" author="admin">
+        <sql splitStatements="false" stripComments="true">
+            CREATE OR REPLACE FUNCTION update_location_search_vector()
+            RETURNS TRIGGER AS $$
+            DECLARE
+            location_category_name TEXT;
+                location_keywords TEXT;
+            BEGIN
+                -- This function will only work if there is data in category and keywords table
+                -- which is fine since we add data later. For now, it handles NULLS gracefully.
+            SELECT c.name INTO location_category_name FROM category c WHERE c.id = NEW.category_id;
+
+            SELECT string_agg(k.name, ' ') INTO location_keywords
+            FROM location_keywords lk
+                     JOIN keyword k ON k.id = lk.keywords_id
+            WHERE lk.location_entity_id = NEW.id;
+
+            NEW.searchable_content := jsonb_build_object(
+                    'name', NEW.name,
+                    'subtitles', NEW.subtitles,
+                    'catchline', NEW.catchline,
+                    'descriptions', NEW.initial_description || ' ' || NEW.full_description,
+                    'category', location_category_name,
+                    'keywords', location_keywords
+                );
+
+                NEW.search_vector :=
+                    setweight(to_tsvector('english', coalesce(NEW.name, '')), 'A') ||
+                    setweight(to_tsvector('english', coalesce(NEW.subtitles, '')), 'B') ||
+                    setweight(to_tsvector('english', coalesce(NEW.catchline, '')), 'B') ||
+                    setweight(to_tsvector('english', coalesce(location_category_name, '')), 'C') ||
+                    setweight(to_tsvector('english', coalesce(location_keywords, '')), 'C') ||
+                    setweight(to_tsvector('english', coalesce(NEW.initial_description, '') || ' ' || coalesce(NEW.full_description, '')), 'D');
+
+            RETURN NEW;
+            END;
+            $$ LANGUAGE plpgsql;
+        </sql>
+    </changeSet>
+
+    <changeSet id="6-create-fts-trigger" author="admin">
+        <sql stripComments="true">
+            CREATE TRIGGER location_search_vector_update
+                BEFORE INSERT OR UPDATE ON location
+                                     FOR EACH ROW EXECUTE FUNCTION update_location_search_vector();
+        </sql>
+    </changeSet>
+
+    <changeSet id="7-create-gin-index" author="admin">
+        <sql>
+            CREATE INDEX location_search_vector_idx ON location USING GIN (search_vector);
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

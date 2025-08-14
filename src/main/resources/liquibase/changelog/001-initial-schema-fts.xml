@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="1-create-category-table" author="admin">
+        <createTable tableName="category">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="is_active" type="BOOLEAN"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="2-create-keyword-table" author="admin">
+        <createTable tableName="keyword">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="is_active" type="BOOLEAN"/>
+        </createTable>
+    </changeSet>
+
+    <changeSet id="3-create-location-table" author="admin">
+        <createTable tableName="location">
+            <column name="id" type="BIGINT">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="VARCHAR(255)"/>
+            <column name="category_id" type="BIGINT"/>
+            <column name="subtitles" type="VARCHAR(255)"/>
+            <column name="catchline" type="VARCHAR(255)"/>
+            <column name="initial_description" type="VARCHAR(1000)"/>
+            <column name="full_description" type="VARCHAR(10000)"/>
+            <column name="is_active" type="BOOLEAN"/>
+            <column name="searchable_content" type="JSONB"/>
+            <column name="search_vector" type="TSVECTOR"/>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="location" baseColumnNames="category_id"
+                                 constraintName="fk_location_category"
+                                 referencedTableName="category" referencedColumnNames="id"/>
+    </changeSet>
+
+    <changeSet id="4-create-location-keywords-table" author="admin">
+        <createTable tableName="location_keywords">
+            <column name="location_entity_id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+            <column name="keywords_id" type="BIGINT">
+                <constraints nullable="false" primaryKey="true"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint baseTableName="location_keywords" baseColumnNames="location_entity_id"
+                                 constraintName="fk_lk_location"
+                                 referencedTableName="location" referencedColumnNames="id"/>
+        <addForeignKeyConstraint baseTableName="location_keywords" baseColumnNames="keywords_id"
+                                 constraintName="fk_lk_keyword"
+                                 referencedTableName="keyword" referencedColumnNames="id"/>
+    </changeSet>
+
+</databaseChangeLog>
